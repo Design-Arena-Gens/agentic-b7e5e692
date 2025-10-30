@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Logo Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .logo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .logo-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .logo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-svg {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+        }
+
+        .logo-name {
+            font-size: 1.3em;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 10px;
+            transition: opacity 0.3s;
+        }
+
+        .download-btn:hover {
+            opacity: 0.9;
+        }
+
+        .customization {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .control-group {
+            margin: 15px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="color"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        input[type="color"] {
+            height: 50px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💪 Gym Logo Generator</h1>
+
+        <div class="customization">
+            <div class="control-group">
+                <label for="gymName">Gym Name:</label>
+                <input type="text" id="gymName" placeholder="Enter gym name" value="POWER GYM">
+            </div>
+            <div class="control-group">
+                <label for="primaryColor">Primary Color:</label>
+                <input type="color" id="primaryColor" value="#ff4500">
+            </div>
+            <div class="control-group">
+                <label for="secondaryColor">Secondary Color:</label>
+                <input type="color" id="secondaryColor" value="#000000">
+            </div>
+        </div>
+
+        <div class="logo-grid" id="logoGrid"></div>
+    </div>
+
+    <script>
+        const gymNameInput = document.getElementById('gymName');
+        const primaryColorInput = document.getElementById('primaryColor');
+        const secondaryColorInput = document.getElementById('secondaryColor');
+        const logoGrid = document.getElementById('logoGrid');
+
+        const logoTemplates = [
+            {
+                name: "Strong Dumbbell",
+                generate: (name, color1, color2) => `
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="20" y="85" width="15" height="30" fill="${color1}" rx="3"/>
+                        <rect x="35" y="75" width="10" height="50" fill="${color2}" rx="2"/>
+                        <rect x="45" y="90" width="110" height="20" fill="${color1}" rx="3"/>
+                        <rect x="155" y="75" width="10" height="50" fill="${color2}" rx="2"/>
+                        <rect x="165" y="85" width="15" height="30" fill="${color1}" rx="3"/>
+                        <text x="100" y="160" text-anchor="middle" font-family="Arial Black" font-size="20" fill="${color2}" font-weight="bold">${name}</text>
+                    </svg>
+                `
+            },
+            {
+                name: "Muscle Flex",
+                generate: (name, color1, color2) => `
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="70" cy="80" r="25" fill="${color1}"/>
+                        <path d="M 70 105 Q 50 110, 45 130 Q 43 145, 55 150 L 85 150 Q 97 145, 95 130 Q 90 110, 70 105 Z" fill="${color1}"/>
+                        <path d="M 70 105 L 90 120 L 95 130 L 85 150 L 75 145 Z" fill="${color2}" opacity="0.3"/>
+                        <circle cx="130" cy="80" r="25" fill="${color1}"/>
+                        <path d="M 130 105 Q 150 110, 155 130 Q 157 145, 145 150 L 115 150 Q 103 145, 105 130 Q 110 110, 130 105 Z" fill="${color1}"/>
+                        <path d="M 130 105 L 110 120 L 105 130 L 115 150 L 125 145 Z" fill="${color2}" opacity="0.3"/>
+                        <text x="100" y="180" text-anchor="middle" font-family="Arial Black" font-size="18" fill="${color2}" font-weight="bold">${name}</text>
+                    </svg>
+                `
+            },
+            {
+                name: "Barbell Power",
+                generate: (name, color1, color2) => `
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="15" y="80" width="20" height="40" fill="${color1}" rx="2"/>
+                        <rect x="35" y="85" width="8" height="30" fill="${color2}"/>
+                        <rect x="43" y="95" width="114" height="10" fill="${color1}" rx="2"/>
+                        <rect x="157" y="85" width="8" height="30" fill="${color2}"/>
+                        <rect x="165" y="80" width="20" height="40" fill="${color1}" rx="2"/>
+                        <circle cx="100" cy="100" r="8" fill="${color2}"/>
+                        <path d="M 100 50 L 110 70 L 90 70 Z" fill="${color1}"/>
+                        <text x="100" y="150" text-anchor="middle" font-family="Arial Black" font-size="18" fill="${color2}" font-weight="bold">${name}</text>
+                    </svg>
+                `
+            },
+            {
+                name: "Kettlebell Beast",
+                generate: (name, color1, color2) => `
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="75" y="50" width="50" height="10" fill="${color2}" rx="5"/>
+                        <circle cx="100" cy="90" r="35" fill="${color1}"/>
+                        <circle cx="100" cy="90" r="25" fill="${color2}"/>
+                        <rect x="85" y="115" width="30" height="25" fill="${color1}"/>
+                        <text x="100" y="160" text-anchor="middle" font-family="Arial Black" font-size="18" fill="${color2}" font-weight="bold">${name}</text>
+                    </svg>
+                `
+            },
+            {
+                name: "Lion Strength",
+                generate: (name, color1, color2) => `
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="80" r="40" fill="${color1}"/>
+                        <circle cx="85" cy="75" r="8" fill="${color2}"/>
+                        <circle cx="115" cy="75" r="8" fill="${color2}"/>
+                        <polygon points="100,85 95,95 105,95" fill="${color2}"/>
+                        <path d="M 75 90 Q 100 105, 125 90" stroke="${color2}" stroke-width="3" fill="none"/>
+                        <path d="M 70 60 Q 65 50, 60 60" stroke="${color1}" stroke-width="4" fill="none"/>
+                        <path d="M 130 60 Q 135 50, 140 60" stroke="${color1}" stroke-width="4" fill="none"/>
+                        <text x="100" y="145" text-anchor="middle" font-family="Arial Black" font-size="18" fill="${color2}" font-weight="bold">${name}</text>
+                    </svg>
+                `
+            },
+            {
+                name: "Bolt Fitness",
+                generate: (name, color1, color2) => `
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="100,30 85,85 110,85 95,130 130,75 105,75 120,30" fill="${color1}"/>
+                        <polygon points="100,30 85,85 110,85 95,130 130,75 105,75 120,30" fill="${color2}" opacity="0.3" transform="translate(-3, 3)"/>
+                        <text x="100" y="165" text-anchor="middle" font-family="Arial Black" font-size="18" fill="${color2}" font-weight="bold">${name}</text>
+                    </svg>
+                `
+            }
+        ];
+
+        function renderLogos() {
+            const gymName = gymNameInput.value || 'GYM';
+            const color1 = primaryColorInput.value;
+            const color2 = secondaryColorInput.value;
+
+            logoGrid.innerHTML = logoTemplates.map((template, index) => `
+                <div class="logo-card">
+                    <div class="logo-svg">
+                        ${template.generate(gymName, color1, color2)}
+                    </div>
+                    <div class="logo-name">${template.name}</div>
+                    <button class="download-btn" onclick="downloadLogo(${index})">Download SVG</button>
+                </div>
+            `).join('');
+        }
+
+        function downloadLogo(index) {
+            const gymName = gymNameInput.value || 'GYM';
+            const color1 = primaryColorInput.value;
+            const color2 = secondaryColorInput.value;
+
+            const svgContent = logoTemplates[index].generate(gymName, color1, color2);
+            const blob = new Blob([svgContent], { type: 'image/svg+xml' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${gymName.replace(/\s+/g, '-')}-${logoTemplates[index].name.replace(/\s+/g, '-')}.svg`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        gymNameInput.addEventListener('input', renderLogos);
+        primaryColorInput.addEventListener('input', renderLogos);
+        secondaryColorInput.addEventListener('input', renderLogos);
+
+        renderLogos();
+    </script>
+</body>
+</html>
